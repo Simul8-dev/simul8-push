@@ -105,8 +105,19 @@ pub async fn health() -> Json<serde_json::Value> {
 /// console or a test without an HTTP adapter.
 pub async fn push_test(
     axum::extract::State(state): axum::extract::State<AppState>,
+    headers: axum::http::HeaderMap,
     Json(req): Json<serde_json::Value>,
 ) -> Result<Json<serde_json::Value>, (StatusCode, String)> {
+    let provider = req
+        .get("provider")
+        .and_then(|v| v.as_str())
+        .unwrap_or("apns")
+        .to_string();
+    if let Err((status, msg)) =
+        simul8::runtime::gate_protocol(&state.runtime, state.env_id, &headers, &provider).await
+    {
+        return Err((status, msg));
+    }
     let provider = req
         .get("provider")
         .and_then(|v| v.as_str())
