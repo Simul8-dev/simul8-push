@@ -39,7 +39,19 @@ pub async fn build_state(core: sentin8::shell::ServiceCore) -> anyhow::Result<Ap
             simul8::contracts::SimulatorFamily::Push,
             SIMULATORS,
             SCHEMA,
-        )),
+        )
+            .declaring(simul8::contracts::ProviderConfigDeclaration {
+                provider_kind: "apns".to_string(),
+                config_keys: vec!["host".to_string(), "topic".to_string()],
+                target: "push.providers.config.host".to_string(),
+                description: "A push provider row naming the simulator as the APNs endpoint".to_string(),
+            })
+            .declaring(simul8::contracts::ProviderConfigDeclaration {
+                provider_kind: "fcm".to_string(),
+                config_keys: vec!["host".to_string(), "project_id".to_string()],
+                target: "push.providers.config.host".to_string(),
+                description: "A push provider row naming the simulator as the FCM endpoint".to_string(),
+            })),
         pool: core.pool.clone(),
         shell_config: core.config.clone(),
         workload_registry,
