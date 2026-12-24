@@ -38,12 +38,11 @@ pub async fn apns_send(
     Path(token): Path<String>,
     Json(body): Json<Value>,
 ) -> Result<Response, (StatusCode, String)> {
-    if let Some(env_id) = state.env_id {
-        if let Err((status, msg)) =
-            simul8::runtime::gate_protocol(&state.runtime, env_id, "apns").await
-        {
-            return Err((status, msg));
-        }
+    if let Err((status, msg)) =
+        simul8::runtime::gate_protocol(&state.runtime, state.env_id, &headers, "apns")
+            .await
+    {
+        return Err((status, msg));
     }
 
     // APNs authenticates with a bearer provider token; a missing one is 403
@@ -126,12 +125,11 @@ pub async fn fcm_send(
     Path(project): Path<String>,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, String)> {
-    if let Some(env_id) = state.env_id {
-        if let Err((status, msg)) =
-            simul8::runtime::gate_protocol(&state.runtime, env_id, "fcm").await
-        {
-            return Err((status, msg));
-        }
+    if let Err((status, msg)) =
+        simul8::runtime::gate_protocol(&state.runtime, state.env_id, &headers, "fcm")
+            .await
+    {
+        return Err((status, msg));
     }
 
     let has_bearer = headers
