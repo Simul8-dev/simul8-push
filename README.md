@@ -1,6 +1,6 @@
 # Simul8:Push
 
-**Website: [simul8.sentin8.dev](https://simul8.sentin8.dev/)** - the product pages, the per-service design of record, and the security model.
+**Website: [simul.sentin8.dev](https://simul.sentin8.dev/)** - the product pages, the per-service design of record, and the security model.
 
 The APNs and FCM push provider endpoint simulator (COMM-5).
 
